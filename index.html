@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8ea">
+<meta name="description" content="ㄚ亮笑長練功坊｜T++ 五級認證學習路徑，25 個操作練習與個人學習進度。">
+<title>ㄚ亮笑長練功坊｜T++ 認證學習路徑</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<style>
+:root{--cream:#fff8ea;--white:#fffdf8;--ink:#292929;--blue:#245985;--blue-dark:#1e456b;--blue-light:#e7f0f8;--yellow:#ffc83d;--muted:#685f53;--line:#e3d9c6;--green:#28724e;--radius:20px;--shadow:0 8px 28px rgba(60,43,18,.06)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-size:16px;line-height:1.7}
+a{color:var(--blue-dark);text-underline-offset:3px}
+button,a,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.site-header{background:var(--white);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:16px 30px;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);line-height:1.2}
+.brand-avatar{width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:5px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--yellow);flex-shrink:0}
+.brand-avatar img{width:100%;height:100%;object-fit:contain;display:block}
+.brand strong{font-size:19px;font-weight:900;letter-spacing:.02em}
+.brand-light{color:var(--blue-dark);margin-left:3px}
+.brand small{display:block;font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-top:5px}
+.page{max-width:1240px;padding:28px 30px 0;margin:auto}
+.hero{display:grid;grid-template-columns:1.45fr .7fr;align-items:stretch;border:2px solid var(--ink);border-radius:26px;overflow:hidden;background:var(--white);box-shadow:6px 6px 0 #e3c76b;min-height:350px}
+.hero-content{padding:40px 38px 34px;display:flex;flex-direction:column;justify-content:center}
+.source-label{font-size:14px;font-weight:800;letter-spacing:.05em;color:var(--blue-dark);margin:0 0 8px}
+.hero h1{font-size:clamp(2.1rem,4.2vw,3.7rem);line-height:1.15;letter-spacing:-.04em;margin:0 0 18px;font-weight:900}
+.hero h1 span{display:block;font-size:clamp(1.35rem,2.3vw,2.15rem);letter-spacing:-.02em;color:var(--blue-dark);margin-top:10px}
+.hero-description{max-width:620px;margin:0;color:#4c4841;font-size:17px}
+.hero-actions{display:flex;align-items:center;gap:18px;margin:24px 0 18px;flex-wrap:wrap}
+.primary-button,.outline-button,.quiet-button,.danger-button{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:10px 17px;border-radius:10px;min-height:44px;font-weight:750;text-decoration:none;font-size:15px;line-height:1.4;transition:background .15s,color .15s,transform .15s}
+.primary-button{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.primary-button:hover{background:#ffd76a;transform:translateY(-1px)}
+.outline-button{background:var(--white);border:1.5px solid var(--ink);color:var(--ink)}
+.outline-button:hover{background:var(--blue-light)}
+.quiet-button{background:transparent;border:0;color:var(--blue-dark);padding-left:0;padding-right:0;text-decoration:underline;text-underline-offset:4px}
+.quiet-button:hover{color:var(--ink)}
+.danger-button{background:#a0302d;color:white;border:0}
+.hero-meta{display:flex;gap:16px;align-items:center;color:#5c564a;font-size:14px}
+.hero-meta strong{font-size:20px;color:var(--ink);font-weight:900}
+.meta-divider{height:20px;width:1px;background:var(--line)}
+.host{position:relative;background:#f6d45c;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;align-content:end;padding:22px 22px 0;border-left:2px solid var(--ink)}
+.host-image{height:285px;max-width:100%;overflow:hidden;border-radius:50% 50% 18px 18px;background:white;display:flex;justify-content:center;align-items:flex-start;border:2px solid var(--ink);margin:0 auto;width:100%;max-width:310px}
+.host-image img{width:100%;height:auto;display:block;object-fit:cover;object-position:center top}
+.host-caption{position:relative;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-radius:12px 12px 0 0;margin-top:-1px}
+.host-caption strong{font-size:19px;white-space:nowrap}.host-caption span{font-size:13px;color:#ffe394}
+.overall{margin:32px 0 38px;padding:24px 28px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.overall-top{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:15px}
+.overall h2{font-size:19px;margin:0;line-height:1.3}.overall p{font-size:14px;margin:4px 0 0;color:var(--muted)}
+.total{display:flex;align-items:baseline;gap:15px;white-space:nowrap;color:var(--blue)}
+.total span{font-size:15px;font-weight:700}.total strong{font-size:32px;font-weight:900;line-height:1}
+progress{display:block;width:100%;height:12px;appearance:none;border:0;border-radius:999px;overflow:hidden;background:#eee5d5}
+progress::-webkit-progress-bar{background:#eee5d5;border-radius:999px}progress::-webkit-progress-value{background:var(--blue);border-radius:999px;transition:width .2s ease}progress::-moz-progress-bar{background:var(--blue);border-radius:999px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 18px}
+.section-heading h2{font-size:clamp(1.35rem,2.8vw,1.95rem);margin:0 0 5px;line-height:1.35;letter-spacing:-.02em}
+.section-heading p{margin:0;color:var(--muted);font-size:15px}
+.course-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.levels{display:flex;flex-direction:column;gap:10px;position:sticky;top:20px}
+.level-tab{padding:15px 15px 13px;width:100%;background:var(--white);border:1px solid var(--line);border-radius:14px;display:block;text-align:left;color:var(--ink);position:relative;transition:background .15s,border-color .15s}
+.level-tab:hover{border-color:var(--blue)}
+.level-tab[aria-selected=true]{background:var(--blue-dark);border-color:var(--blue-dark);color:white;box-shadow:3px 4px 0 #edc54f}
+.level-tab-line{display:flex;justify-content:space-between;gap:5px;align-items:center}
+.level-tab .level-index{font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.06em;color:var(--blue-dark)}
+.level-tab[aria-selected=true] .level-index{color:#f9d95d}
+.level-tab .level-zh{font-size:19px;font-weight:850;display:block;margin:3px 0 1px}
+.level-tab .level-en{font-size:12px;display:block;color:var(--muted);line-height:1.4}
+.level-tab[aria-selected=true] .level-en{color:#deebf7}
+.level-count{font-size:13px;line-height:1;font-weight:800;color:var(--blue-dark);padding:5px 8px;background:var(--blue-light);border-radius:999px}
+.level-tab[aria-selected=true] .level-count{background:#fff5cb;color:#493400}
+.tab-meter{display:block;height:4px;background:#e5dac7;border-radius:999px;margin-top:12px;overflow:hidden}
+.tab-meter span{display:block;background:var(--blue);height:100%;width:0;border-radius:999px;transition:width .2s}
+.level-tab[aria-selected=true] .tab-meter{background:#3a6286}.level-tab[aria-selected=true] .tab-meter span{background:var(--yellow)}
+.level-panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.level-panel[hidden]{display:none}
+.level-head{padding:25px 28px 23px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:16px;justify-content:space-between}
+.level-head .eyebrow{color:var(--blue-dark);font-size:13px;font-weight:850;letter-spacing:.06em;margin:0 0 4px}
+.level-head h3{margin:0;font-size:25px;line-height:1.3;font-weight:900;letter-spacing:-.02em}
+.level-head h3 span{display:block;font-size:14px;color:var(--blue-dark);font-weight:700;margin-top:4px;letter-spacing:0}
+.level-head p:not(.eyebrow){margin:9px 0 0;color:var(--muted);font-size:15px}
+.level-progress{min-width:104px;text-align:right;align-self:center}
+.level-progress span{display:block;color:var(--muted);font-size:13px;font-weight:700}
+.level-progress strong{font-size:26px;line-height:1.4;color:var(--blue-dark);font-weight:900}
+.level-progress progress{height:6px}
+.scene{margin:0;padding:22px 28px 10px}
+.scene-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:9px}
+.scene-heading h4{font-size:17px;margin:0;font-weight:800}
+.scene-heading a{font-size:14px}
+.scene-image{display:block;text-decoration:none;background:#f6f0e3;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.scene-image img{display:block;width:100%;height:auto;object-fit:contain;max-height:520px;margin:0 auto}
+.scene-image img[hidden]{display:none}
+.scene-fallback{padding:20px;text-align:center;color:var(--blue-dark)}
+.scene-fallback[hidden]{display:none}
+.scene figcaption{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.5}
+.steps{padding:17px 28px 25px;display:flex;flex-direction:column;gap:12px}
+.step{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;display:grid;grid-template-columns:35px minmax(0,1fr);gap:14px;align-items:start}
+.step.done{background:#f3fbf5;border-color:#a4cbb0}
+.check{appearance:none;display:grid;place-items:center;width:29px;height:29px;border-radius:8px;border:2px solid var(--blue);margin:3px 0;background:#fff;cursor:pointer}
+.check:checked{background:var(--green);border-color:var(--green)}
+.check:checked:after{content:"✓";color:white;font-size:20px;line-height:1;font-weight:900}
+.step-number{font-size:13px;font-weight:750;color:var(--blue);letter-spacing:.06em;display:inline-block;margin-bottom:2px}
+.step.done .step-number{color:var(--green)}
+.step h4{font-size:19px;line-height:1.4;margin:0 0 9px;font-weight:850}
+.step ul{margin:0;padding-left:1.2em;color:#45423e;line-height:1.75;font-size:16px}
+.step ul ul{margin-top:6px;padding-left:1.3em;list-style-type:circle}
+.step li+li{margin-top:5px}
+.step-extra{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.step-extra .outline-button{font-size:14px;border-color:var(--blue);color:var(--blue-dark)}
+.footer{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;border-top:1px solid var(--line);padding:26px 0 34px;margin-top:34px;color:var(--muted)}
+.footer strong{color:var(--ink);font-size:17px}.footer p{font-size:14px;margin:4px 0;line-height:1.7}
+.footer a{overflow-wrap:anywhere}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);padding:13px 18px;border-radius:12px;background:var(--ink);color:white;box-shadow:var(--shadow);z-index:10;text-align:center}
+dialog{border:1px solid var(--ink);border-radius:18px;padding:24px;max-width:calc(100% - 32px);width:480px;background:var(--white);color:var(--ink);box-shadow:0 10px 50px #0002}
+dialog::backdrop{background:#1e2c3a88}dialog h2{margin:0;font-size:22px}dialog p{margin-top:8px}dialog textarea{width:100%;min-height:160px;margin-bottom:12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:white}.dialog-buttons{display:flex;justify-content:flex-end;gap:12px}
+.storage-warning{color:#a0302d!important}.noscript{text-align:center; padding:20px}
+@media(max-width:980px){.course-layout{grid-template-columns:225px minmax(0,1fr);gap:15px}.page,.header-inner{padding-left:22px;padding-right:22px}.hero-content{padding:28px}.host{padding:22px 16px 0}.host-image{height:260px}.host-caption{flex-direction:column;gap:1px;align-items:flex-start}.level-head,.scene,.steps{padding-left:20px;padding-right:20px}}
+@media(max-width:680px){html{scroll-padding-top:12px}.header-inner{padding:10px 14px}.brand-avatar{width:42px;height:42px}.brand strong{font-size:16px}.brand small{font-size:9px}.header-inner .outline-button{font-size:13px;padding:7px 10px;min-height:40px}.page{padding:17px 14px 0}.hero{grid-template-columns:1fr;box-shadow:4px 4px 0 #e3c76b;border-radius:20px}.hero-content{padding:24px 20px 16px}.hero h1{font-size:2.25rem}.hero h1 span{font-size:1.48rem}.hero-description{font-size:16px}.hero-actions{gap:16px;margin-top:21px;margin-bottom:13px}.host{border-left:0;border-top:1px solid var(--ink);grid-template-columns:110px 1fr;grid-template-rows:104px;padding:0 15px;align-items:center;gap:15px}.host-image{width:105px;height:104px;border:0;border-radius:10px 10px 0 0;margin:0;align-self:end}.host-caption{background:transparent;color:var(--ink);padding:0;align-items:flex-start}.host-caption span{color:#56482d;font-size:14px}.overall{padding:18px 16px;margin:25px 0}.overall-top{align-items:flex-start}.overall h2{font-size:17px}.overall p{font-size:13px}.total{flex-direction:column;gap:2px;text-align:right}.total strong{font-size:26px}.section-heading{margin-bottom:14px}.section-heading h2{font-size:1.43rem}.course-layout{display:block}.levels{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}.level-tab{padding:10px}.level-count{font-size:12px}.level-tab .level-zh{font-size:16px}.level-tab .level-en{font-size:11px}.tab-meter{margin-top:8px}.level-head{padding:20px 16px;gap:10px}.level-head h3{font-size:23px}.level-progress{min-width:76px}.level-progress strong{font-size:22px}.scene{padding:18px 16px 5px}.steps{padding:14px 12px 20px}.step{padding:14px 12px;grid-template-columns:28px minmax(0,1fr);gap:10px}.step h4{font-size:17px}.step ul{font-size:15px}.check{width:27px;height:27px}.footer{flex-direction:column;gap:12px;margin-top:26px}.footer a{white-space:normal}}
+@media print{html{scroll-behavior:auto}body{background:#fff;color:#000;font-size:11pt}.page{max-width:none;padding:0}.site-header,.hero-actions,.levels,.footer>.outline-button,.step-extra button,.scene-heading a,.toast,dialog{display:none!important}.hero{display:grid;grid-template-columns:3fr 1fr;min-height:0;box-shadow:none;border:1px solid #aaa;border-radius:10px}.hero-content{padding:18px}.hero h1{font-size:24pt}.hero h1 span{font-size:16pt}.hero-description{font-size:11pt}.host{background:white;border:0;padding:10px}.host-image{height:120px;width:100px;border:0}.host-caption{background:white;color:#000;padding:0}.host-caption span{color:#444}.overall{box-shadow:none;margin:14px 0;padding:12px}.course-layout{display:block}.level-panel[hidden]{display:block!important}.level-panel{margin-bottom:15px;box-shadow:none;break-before:page;border:0;border-radius:0;overflow:visible}.level-head{padding:12px 0}.scene{padding:10px 0}.scene-image{max-height:255mm;border:0}.scene-image img{max-height:90mm;object-fit:contain}.steps{padding:10px 0}.step{break-inside:avoid;box-shadow:none;padding:10px}.step ul{font-size:11pt}.step h4{font-size:14pt}.step-extra a{padding:0;border:0;text-decoration:underline}.step-extra{gap:15px}.footer{margin-top:10px;padding:10px 0}.section-heading{display:none}progress{border:1px solid #aaa}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+
+
+</head>
+<body>
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="ㄚ亮笑長練功坊首頁">
+      <span class="brand-avatar"><img src="assets/favicon.png" alt=""></span>
+      <span><strong>ㄚ亮笑長<span class="brand-light">練功坊</span></strong><small>A-LIANG LEARNING LAB</small></span>
+    </a>
+  </div>
+</header>
+<main class="page">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <p class="source-label">廣臻科技 T++ 認證課程</p>
+      <h1 id="hero-title">T++ 手把手教學<span>Level 1–5 認證學習路徑</span></h1>
+      <p class="hero-description">在 T++ 可以保留原有教學習慣，且創造更高效的互動學習體驗與個性化課堂管理。</p>
+      <div class="hero-actions">
+        <a href="#course" class="primary-button">開始認證學習</a>
+        <button id="reset-button" class="quiet-button" type="button">清除進度</button>
+      </div>
+      <div class="hero-meta"><span><strong>5</strong> 個等級</span><span class="meta-divider"></span><span><strong>25</strong> 個操作練習</span></div>
+    </div>
+    <aside class="host" aria-label="網站學習引導">
+      <div class="host-image"><img src="assets/avatar.webp" alt="A-LIANG ㄚ亮笑長正式漫畫角色"></div>
+      <div class="host-caption"><strong>ㄚ亮笑長</strong><span>學習引導・A-LIANG</span></div>
+    </aside>
+  </section>
+  <section class="overall" aria-labelledby="overall-title">
+    <div class="overall-top"><div><h2 id="overall-title">整體認證進度</h2><p>逐項完成實作後，勾選已完成的練習。</p></div><div class="total"><span id="overall-count">0 / 25</span><strong id="overall-percent">0%</strong></div></div>
+    <progress id="overall-progress" max="25" value="0" aria-label="整體認證進度"></progress>
+    <p id="storage-warning" class="storage-warning" hidden>瀏覽器無法儲存學習進度，重新整理後可能無法保留。</p>
+  </section>
+  <section id="course" class="course" aria-labelledby="course-title">
+    <div class="section-heading"><div><h2 id="course-title">五個 Level，完成一條教學成長路徑</h2><p>選擇等級，依序完成練習及紀錄自己的學習成果。</p></div></div>
+    <div class="course-layout">
+      <nav class="levels" id="level-nav" aria-label="課程等級"></nav>
+      <div id="level-panels" class="level-panels"></div>
+    </div>
+  </section>
+  <footer class="footer">
+    <p>T++ 手把手教學｜Level 1–5 認證學習路徑・由 <a href="https://52hal.cc/al" target="_blank" rel="noopener noreferrer">ㄚ亮笑長練功坊</a> 編修<br>原始課程網站：<a href="https://tpp-certification-level-1-5.kurttsai0921.chatgpt.site/" target="_blank" rel="noopener noreferrer">https://tpp-certification-level-1-5.kurttsai0921.chatgpt.site/</a></p>
+    <a href="#top" class="outline-button">回到頂端</a>
+  </footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="confirm-reset"><form method="dialog"><h2>清除所有學習進度？</h2><p>這會清除本瀏覽器已勾選的 25 個認證練習紀錄。</p><div class="dialog-buttons"><button class="outline-button" value="cancel">取消</button><button class="danger-button" value="confirm">清除進度</button></div></form></dialog>
+<dialog id="prompt-dialog"><form method="dialog"><h2>AI 海報提示詞</h2><p>請選取下方文字並複製。</p><textarea readonly aria-label="AI 海報提示詞"></textarea><button class="primary-button">關閉</button></form></dialog>
+<noscript><p class="noscript">請啟用 JavaScript，才能切換課程及保存學習進度。</p></noscript>
+<script>
+const SOURCE = 'https://tpp-certification-level-1-5.kurttsai0921.chatgpt.site/';
+const AI_PROMPT = '將我上述的使用 T++ 的課程設計，生成一張顯而易懂的圖文課程設計海報，每一個重點都要標示出來，海報格式 6:19。請包含：1. 課程基本資訊：課程名稱、單元、領域、適用年級；2. 課程的學習目標；3. 使用 T++ 的目的，以及與過去教學相比能解決或提升的課堂問題；4. 課程設計各小階段執行的時間。';
+const LEVELS = [
+  {id:1, name:'Foundation & Setup', zh:'基礎設定', intro:'從帳號登入、環境建置與班級管理開始，練習截圖及基礎師生互動。', steps:[
+    ['T++ 登入準備', ['先準備筆記型或桌上型電腦，以及 T++ 試用帳號或正式帳號。','以 Chrome 開啟 <a href="https://www.tplus.tw/" target="_blank" rel="noopener noreferrer">T++</a> 主頁，重新整理取得最新版本，再登入 T++ 帳號。']],
+    ['截圖工具下載：Chrome 擴充功能', ['在 <a href="https://chromewebstore.google.com/" target="_blank" rel="noopener noreferrer">Chrome 線上應用程式商店</a>搜尋 T++ 截圖小工具，安裝後釘選至瀏覽器。','另開 <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube 分頁</a>啟用工具；若未啟動，先重新整理頁面再試。','將 T++ 登入頁提供的驗證碼複製至截圖工具並儲存，練習區域截圖及整頁截圖回傳 T++。']],
+    ['截圖工具與教學應用', ['任選三大出版社的網頁版電子書，以截圖工具將教材送回 T++。<ul><li><a href="https://digitalmaster.knsh.com.tw/v3/pages/e/index.html" target="_blank" rel="noopener noreferrer">康軒數位高手</a></li><li><a href="https://box3.nani.com.tw/resource" target="_blank" rel="noopener noreferrer">南一 NaniBox 3.0</a></li><li><a href="https://edisc3.hle.com.tw/edisc_v3/index.html" target="_blank" rel="noopener noreferrer">翰林行動大師 3</a></li></ul>','體驗保留原有教學習慣，同時加入師生互動的方式。']],
+    ['截圖工具下載：桌面程式', ['在 T++ 登入頁取得桌面版截圖工具。若出現系統警告，先確認檔案確實來自官方且可信，再依原課程說明使用保留、其他資訊或仍要執行選項。','啟動桌面工具並輸入驗證碼，分別練習 PDF、Word、網頁與 PPT 的截圖。','Chrome 擴充版及桌面版都可以使用，按自己的操作習慣選擇。']],
+    ['建立班級、學生登入、編輯班級', ['新增班級並開啟班級 QR Code。','另開無痕視窗，以學生身分登入並連線班級，確認學生名單。','練習更改班級名稱、班級人數與學生姓名。']]
+  ]},
+  {id:2, name:'Classroom Engagement', zh:'課堂互動', intro:'善用畫板、計時器、搶答、抽籤、文字雲與投票，提升課堂參與。', steps:[
+    ['鎖定畫板＋計時器', ['登入教師帳號，另開啟兩個學生端，並排列好各視窗做測試。<ul><li>一台載具( iPad 或 Chromebook ) + 一個無痕視窗</li><li>一個無痕視窗 + 另開一個 Google 帳號視窗</li></ul>','先讓學生使用畫筆塗鴉，再從教師端鎖定畫板；當活動需要學生操作時，系統會自動解鎖。','開啟計時器，練習教師端和學生端同步倒數。']],
+    ['搶答、加分與排行榜', ['啟用搶答，確認學生端出現搶答按鈕，並在學生作答後從教師端加分。','體驗按鈕以隨機位置出現及隨機移動的效果。','從左側排行榜練習全班加分及個別學生加分；全班加分也可套用至離線學生。']],
+    ['抽籤', ['抽出一名學生，並示範替該生加分。','檢查抽籤排除機制：已抽出的學生留在排除框時，不會再次被抽到，直到移出排除框。','練習將離線學生也納入抽籤。']],
+    ['文字雲、投票', ['透過截圖工具匯入題目，也可以口頭出題，讓學生以文字雲回答。','採相同方式操作即時投票，並為認證練習保留實作時間。']],
+    ['正向增強與班級經營', ['在班級名單點選學生，開啟「評語」，練習平時的加分及扣分操作。','學生不在線上時，一樣可運用此功能進行班級經營。']]
+  ]},
+  {id:3, name:'Formative Assessment', zh:'形成性評量', intro:'以即時診斷、不同形式的回饋與學習歷程，提供後續補救教學的依據。', steps:[
+    ['快問快答、筆跡與批閱', ['新增班級、邀請兩位學生進入並啟動截圖工具。','選用電子書、筆順示範或數學題進行快問快答，記錄學生筆跡並回放書寫過程。','批閱作答後傳回各學生，下載全部作答留存；本步驟完成時先不要結束活動。']],
+    ['學生答案：排列、加分、比較、互評', ['沿用前一個活動，按座號或回答先後排列作答。','利用多選方式同時替數位學生加分。','選擇 2～6 位學生進行答案比較，再推送至全班，讓學生互評、按讚、留言。']],
+    ['評量：單選、檢視、打分', ['以截圖工具製作單選評量，設定題數、選項、配分後派送給學生。','進入題目檢討，勾選答案、評分，確認學生端已收到批改結果。','在檢視功能找出選擇各選項的學生，針對該組再進行抽籤或搶答。是非題的操作接近單選題；手寫題則接近快問快答。']],
+    ['任務：錄音', ['用截圖文字教材建立錄音任務，提醒學生依需要授予瀏覽器錄音權限。','學生練習播放及重錄；教師練習播放、加分與下載錄音作答，便於課後聆聽。']],
+    ['任務：拍照錄影與註記', ['安排學生按照任務要求拍照、加上註解並回傳；若電腦沒有 Webcam，可改以手機或平板作為學生端。','教師播放學生作答、批閱傳回並給予加分。']]
+  ]},
+  {id:4, name:'Efficient Preparation', zh:'高效備課', intro:'練習十分鐘備課、教材跨班使用、教學紀錄追蹤及日常回饋。', steps:[
+    ['備課模組：上傳 PDF、截圖、互動', ['準備約 10～15 頁的 PDF，在備課／紀錄新增課程、上傳檔案並逐頁檢視。','依每頁教材安排互動模式；沒有另外設定的頁面會以推播為預設。','使用 T++ 截圖工具再新增教材畫面，設定互動，最後變更課程檔名。']],
+    ['備課標籤與儲存', ['替教材與題目建立標籤，新增標籤群組及指定顏色。','同一張教材可以附加多個標籤，便於將來跨領域搜尋及管理。']],
+    ['備課模組跨班使用', ['任選班級，依序進入備課／紀錄、備課、開始課程，選定教材並發送。','練習時以單選、快問快答、文字雲等互動為優先，不只是單向推播。','結束該班課程後，切至另一班，由相同課程包重新開始及派送，體會教材能跨班重複使用。']],
+    ['課堂互動紀錄查詢', ['進入備課／紀錄的出題紀錄，運用篩選器找到剛完成的互動。','依原課程說明，紀錄會保存 7 天；有需要的學生筆跡、錄音、照片、影片須於期限屆滿前下載。']],
+    ['日常評語與獎勵卡', ['從學生名單點選學生，進入評語，再開啟獎勵卡。','累積加分可以兌換實體獎勵卡；從畫面右上角前往 Canva，按照班級規則調整。']]
+  ]},
+  {id:5, name:'Master Integration', zh:'整合應用', intro:'整合 Level 1～4，挑選符合學習目標的互動功能，設計能在教室實踐的課程。', steps:[
+    ['規劃一個單元', ['任選一個學習領域，規劃單元內容並明確列出學習目的。']],
+    ['列出真正需要的 T++ 互動', ['依教學專業說明選用搶答、推播、抽籤、文字雲、加分、投票、快問快答、是非題、單選題、手寫題、錄音、照片、影片或個人評語的理由。','只安排確實有需要、能改善課堂教學的科技功能。']],
+    ['掌握互動黃金比例時間', ['為各段師生互動安排適切時間，讓課堂節奏維持在掌握之中。']],
+    ['用 AI 製作課程設計海報', ['把課程內容、學習目的、師生互動及各階段時間彙整成圖文海報，以利分享想法，或於認證活動抽籤分享。','剛開始建議一堂課選擇至多 3 個真正有幫助的互動功能。','讓教育科技與傳統教學交錯搭配，而非只使用科技。'], 'prompt'],
+    ['認證流程說明', ['認證表單待講師適時發放。']]
+  ]}
+];
+
+'use strict';
+const $ = (s, root=document) => root.querySelector(s);
+const nav = $('#level-nav');
+const panels = $('#level-panels');
+const STORAGE = 'aliang-tpp-progress-v1';
+const VALID = new Set(LEVELS.flatMap(l=>l.steps.map((_,i)=>l.id+'-'+(i+1))));
+let activeLevel=1;
+let completed=new Set();
+try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE)||'[]');
+  if(Array.isArray(saved)) completed=new Set(saved.filter(v=>VALID.has(v)));
+}catch(e){$('#storage-warning').hidden=false;}
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+function build(){
+  nav.setAttribute('role','tablist');
+  for(const level of LEVELS){
+    const id=level.id;
+    const button=el('button','level-tab');
+    button.type='button';button.id='tab-'+id;
+    button.setAttribute('role','tab');button.setAttribute('aria-controls','panel-'+id);
+    button.innerHTML='<span class="level-tab-line"><span class="level-index">Level '+id+'</span><span class="level-count" data-level-count="'+id+'">0/5</span></span><span class="level-zh">'+level.zh+'</span><span class="level-en">'+level.name+'</span><span class="tab-meter" aria-hidden="true"><span data-tab-meter="'+id+'"></span></span>';
+    button.addEventListener('click',()=>selectLevel(id));
+    button.addEventListener('keydown',e=>{
+      const key=e.key, delta=(key==='ArrowDown'||key==='ArrowRight')?1:(key==='ArrowUp'||key==='ArrowLeft')?-1:0;
+      let n=id;
+      if(delta)n=((id-1+delta+LEVELS.length)%LEVELS.length)+1;
+      else if(key==='Home')n=1;
+      else if(key==='End')n=LEVELS.length;
+      else return;
+      e.preventDefault();selectLevel(n,true);
+    });
+    nav.append(button);
+    const panel=el('section','level-panel');
+    panel.id='panel-'+id;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','tab-'+id);
+    const heading=el('div','level-head');
+    heading.innerHTML='<div><p class="eyebrow">LEVEL '+id+'</p><h3>'+level.zh+'<span>'+level.name+'</span></h3><p>'+level.intro+'</p></div><div class="level-progress"><span>本 Level</span><strong data-level-percent="'+id+'">0%</strong><progress data-level-progress="'+id+'" max="5" value="0" aria-label="Level '+id+' 完成進度"></progress></div>';
+    panel.append(heading);
+    const figure=el('figure','scene');
+    const figureHead=el('div','scene-heading');figureHead.append(el('h4','', 'Level '+id+' 認證情境圖'));
+    const imageURL='assets/level-'+id+'.webp';
+    const open=el('a','','查看原圖');open.href=imageURL;open.target='_blank';open.rel='noopener noreferrer';figureHead.append(open);
+    figure.append(figureHead);
+    const imgLink=el('a','scene-image');imgLink.href=imageURL;imgLink.target='_blank';imgLink.rel='noopener noreferrer';imgLink.setAttribute('aria-label','開啟 Level '+id+' 原始課程情境圖');
+    const img=el('img');img.alt='Level '+id+'：'+level.name+' 認證課程情境圖';img.loading=id===1?'eager':'lazy';img.decoding='async';
+    const fallback=el('span','scene-fallback','情境圖暫時無法載入，點此開啟圖片。');fallback.hidden=true;
+    img.addEventListener('error',()=>{img.hidden=true;fallback.hidden=false;});img.src=imageURL;
+    imgLink.append(img,fallback);figure.append(imgLink);
+    figure.append(el('figcaption','','原始情境圖由廣臻科技課程網站提供，搭配下方步驟逐項練習。'));
+    panel.append(figure);
+    const steps=el('div','steps');
+    level.steps.forEach((step,i)=>{
+      const key=id+'-'+(i+1);
+      const article=el('article','step');article.dataset.step=key;
+      const check=el('input','check');check.type='checkbox';check.id='check-'+key;check.dataset.check=key;check.setAttribute('aria-label','完成 '+step[0]);check.checked=completed.has(key);
+      check.addEventListener('change',()=>{ if(check.checked)completed.add(key);else completed.delete(key);save();refresh(); });
+      const body=el('div','step-body');body.append(el('span','step-number','STEP '+(i+1)));
+      const title=el('h4','',step[0]);title.id='step-title-'+key;body.append(title);
+      const list=el('ul');for(const item of step[1]){const li=el('li');li.innerHTML=item;list.append(li);}body.append(list);
+      if(step[2]){
+        const extra=el('div','step-extra');
+        if(step[2]==='prompt'){
+          const copy=el('button','outline-button','複製 AI 海報提示詞');copy.type='button';
+          copy.addEventListener('click',async ()=>{
+            try{await navigator.clipboard.writeText(AI_PROMPT);copy.textContent='已複製';notify('AI 海報提示詞已複製');setTimeout(()=>copy.textContent='複製 AI 海報提示詞',1800);}
+            catch(e){const d=$('#prompt-dialog');$('textarea',d).value=AI_PROMPT;d.showModal();$('textarea',d).focus();$('textarea',d).select();}
+          });
+          extra.append(copy);
+        }body.append(extra);
+      }
+      article.append(check,body);steps.append(article);
+    });
+    panel.append(steps);panels.append(panel);
+  }
+}
+function save(){
+  try{localStorage.setItem(STORAGE,JSON.stringify([...completed]));}
+  catch(e){$('#storage-warning').hidden=false;}
+}
+function selectLevel(n,focus=false){
+  activeLevel=n;
+  LEVELS.forEach(l=>{const btn=$('#tab-'+l.id),p=$('#panel-'+l.id),on=l.id===n;btn.setAttribute('aria-selected',on?'true':'false');btn.tabIndex=on?0:-1;p.hidden=!on;});
+  if(focus)$('#tab-'+n).focus();
+}
+function refresh(){
+  for(const level of LEVELS){
+    const id=level.id,count=level.steps.filter((_,i)=>completed.has(id+'-'+(i+1))).length;
+    $('[data-level-count="'+id+'"]').textContent=count+'/5';
+    $('[data-tab-meter="'+id+'"]').style.width=count*20+'%';
+    $('[data-level-percent="'+id+'"]').textContent=count*20+'%';
+    $('[data-level-progress="'+id+'"]').value=count;
+  }
+  for(const key of VALID){const checked=completed.has(key);$('[data-check="'+key+'"]').checked=checked;$('[data-step="'+key+'"]').classList.toggle('done',checked);}
+  $('#overall-count').textContent=completed.size+' / '+VALID.size;
+  $('#overall-percent').textContent=Math.round(completed.size/VALID.size*100)+'%';
+  $('#overall-progress').value=completed.size;
+}
+let toastTimer;
+function notify(message){const toast=$('#toast');toast.textContent=message;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,2500);}
+build();selectLevel(1);refresh();
+const resetDialog=$('#confirm-reset');
+$('#reset-button').addEventListener('click',()=>{if(!completed.size){notify('目前沒有已完成的練習紀錄');return;}resetDialog.returnValue='';resetDialog.showModal();});
+resetDialog.addEventListener('close',()=>{if(resetDialog.returnValue==='confirm'){completed.clear();save();refresh();notify('學習進度已清除');}});
+
+</script>
+</body>
+</html>
